@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ArrowRight, ShieldCheck, Heart, Lock } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ArrowRight, Heart, Lock } from 'lucide-react';
 import { villageInfo } from '../../data/villageData';
 import './Footer.css';
 
@@ -18,10 +18,6 @@ export default function Footer() {
             </div>
           </div>
           <p className="footer-desc">{villageInfo.description}</p>
-          <div className="status-badge">
-            <ShieldCheck size={18} />
-            <span>Status: <strong>{villageInfo.status}</strong></span>
-          </div>
         </div>
 
         {/* Col 2: Quick Links */}
