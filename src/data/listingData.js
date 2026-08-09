@@ -44,13 +44,6 @@ export const publicFacilities = [
     image: "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&q=80&w=400"
   },
   {
-    id: 103,
-    name: "Puskesmas & Posyandu Desa Ciptagumati",
-    category: "Kesehatan Warga",
-    address: "Kampung Pasar RW 02, Desa Ciptagumati",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400"
-  },
-  {
     id: 104,
     name: "SD Negeri Ciptagumati",
     category: "Pendidikan",
