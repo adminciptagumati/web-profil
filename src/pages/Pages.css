@@ -607,6 +607,10 @@
   font-size: 0.825rem;
 }
 
+.profil-card-section {
+  padding: 2.5rem;
+}
+
 /* Comprehensive Responsive Media Queries */
 @media (max-width: 1024px) {
   .grid-2-col {
@@ -631,6 +635,9 @@
 @media (max-width: 768px) {
   .section-padding {
     padding: 3rem 0;
+  }
+  .profil-card-section {
+    padding: 1.25rem;
   }
   .page-header-banner {
     padding: 2.5rem 1rem;
@@ -666,14 +673,29 @@
   .job-tags {
     grid-template-columns: 1fr;
   }
+  .aparatur-card {
+    padding: 1rem 0.5rem;
+  }
+  .staff-avatar {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 0.5rem;
+  }
+  .staff-info h4 {
+    font-size: 0.95rem;
+  }
+  .staff-role {
+    font-size: 0.775rem;
+  }
 }
 
 @media (max-width: 480px) {
   .aparatur-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
   }
   .section-title {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
   .btn {
     width: 100%;
