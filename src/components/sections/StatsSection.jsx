@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Home, Award, MapPin, Layers, HeartPulse } from 'lucide-react';
+import { Users, Home, MapPin, Layers } from 'lucide-react';
 import { villageInfo } from '../../data/villageData';
 import './StatsSection.css';
 
@@ -14,7 +14,7 @@ export default function StatsSection() {
     },
     {
       label: 'Jumlah Kepala Keluarga',
-      value: villageInfo.stats.households.toLocaleString('id-ID'),
+      value: `${villageInfo.stats.households.toLocaleString('id-ID')} KK`,
       sub: 'KK terdaftar di Desa Ciptagumati',
       icon: Home,
       color: '#326A00'
@@ -27,10 +27,10 @@ export default function StatsSection() {
       color: '#8b5cf6'
     },
     {
-      label: 'Disabilitas Jiwa',
-      value: `${villageInfo.stats.disabilitasCount} Jiwa`,
-      sub: 'Dalam perlindungan & binaan sosial',
-      icon: HeartPulse,
+      label: 'Luas Wilayah Desa',
+      value: villageInfo.stats.area,
+      sub: 'Wilayah Kecamatan Cikalongwetan',
+      icon: MapPin,
       color: '#e11d48'
     }
   ];
