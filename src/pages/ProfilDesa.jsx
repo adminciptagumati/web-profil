@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, History, Users, Award, CheckCircle, Building2, BookOpen, Layers, HeartPulse } from 'lucide-react';
+import { Target, History, Users, Award, CheckCircle, Building2, BookOpen, Layers, MapPin, Home } from 'lucide-react';
 import { villageInfo } from '../data/villageData';
 import './Pages.css';
 
@@ -31,6 +31,17 @@ export default function ProfilDesa() {
 
             <div className="stat-card card">
               <div className="stat-icon-wrapper" style={{ backgroundColor: '#326A0015', color: '#326A00' }}>
+                <Home size={28} />
+              </div>
+              <div className="stat-info">
+                <h3 className="stat-value">{villageInfo.stats.households.toLocaleString('id-ID')} KK</h3>
+                <p className="stat-label">Kepala Keluarga</p>
+                <span className="stat-sub">Terdaftar Resmi di Desa Ciptagumati</span>
+              </div>
+            </div>
+
+            <div className="stat-card card">
+              <div className="stat-icon-wrapper" style={{ backgroundColor: '#8b5cf615', color: '#8b5cf6' }}>
                 <Layers size={28} />
               </div>
               <div className="stat-info">
@@ -41,24 +52,13 @@ export default function ProfilDesa() {
             </div>
 
             <div className="stat-card card">
-              <div className="stat-icon-wrapper" style={{ backgroundColor: '#8b5cf615', color: '#8b5cf6' }}>
-                <Award size={28} />
-              </div>
-              <div className="stat-info">
-                <h3 className="stat-value">{villageInfo.stats.households.toLocaleString('id-ID')} KK</h3>
-                <p className="stat-label">Kepala Keluarga</p>
-                <span className="stat-sub">Terdaftar Resmi di Desa Ciptagumati</span>
-              </div>
-            </div>
-
-            <div className="stat-card card">
               <div className="stat-icon-wrapper" style={{ backgroundColor: '#e11d4815', color: '#e11d48' }}>
-                <HeartPulse size={28} />
+                <MapPin size={28} />
               </div>
               <div className="stat-info">
-                <h3 className="stat-value">{villageInfo.stats.disabilitasCount} Jiwa</h3>
-                <p className="stat-label">Disabilitas Jiwa</p>
-                <span className="stat-sub">Mendapat Layanan Perlindungan Sosial</span>
+                <h3 className="stat-value">{villageInfo.stats.area}</h3>
+                <p className="stat-label">Luas Wilayah Desa</p>
+                <span className="stat-sub">Wilayah Kecamatan Cikalongwetan</span>
               </div>
             </div>
           </div>

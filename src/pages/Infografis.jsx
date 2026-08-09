@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Briefcase, GraduationCap, Home, Layers, HeartPulse } from 'lucide-react';
+import { Users, Briefcase, GraduationCap, Home, Layers, MapPin } from 'lucide-react';
 import { demographyData } from '../data/infografisData';
 import { villageInfo } from '../data/villageData';
 import './Pages.css';
@@ -53,12 +53,12 @@ export default function Infografis() {
 
             <div className="stat-card card">
               <div className="stat-icon-wrapper" style={{ backgroundColor: '#e11d4815', color: '#e11d48' }}>
-                <HeartPulse size={28} />
+                <MapPin size={28} />
               </div>
               <div className="stat-info">
-                <h3 className="stat-value">{villageInfo.stats.disabilitasCount} Jiwa</h3>
-                <p className="stat-label">Disabilitas Jiwa</p>
-                <span className="stat-sub">Layanan Perlindungan Sosial</span>
+                <h3 className="stat-value">{villageInfo.stats.area}</h3>
+                <p className="stat-label">Luas Wilayah Desa</p>
+                <span className="stat-sub">Wilayah Kecamatan Cikalongwetan</span>
               </div>
             </div>
           </div>
