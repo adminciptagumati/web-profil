@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Home, Info, BarChart2, List, Newspaper, FileText, Lock } from 'lucide-react';
+import { Menu, X, Home, Info, BarChart2, List, Newspaper, FileText } from 'lucide-react';
 import { villageInfo } from '../../data/villageData';
 import './Header.css';
 
@@ -38,7 +38,7 @@ export default function Header() {
   return (
     <header className={`app-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        {/* Brand / Logo with eager loading for fast LCP */}
+        {/* Brand / Logo */}
         <NavLink to="/" className="brand-logo">
           <img
             src={villageInfo.logo}
@@ -70,15 +70,6 @@ export default function Header() {
               </NavLink>
             );
           })}
-          {/* Permanent Admin Login Action */}
-          <NavLink
-            to="/admin/login"
-            className="nav-link admin-nav-btn"
-            style={{ color: '#0058e4', fontWeight: 'bold' }}
-          >
-            <Lock size={15} />
-            <span>Admin</span>
-          </NavLink>
         </nav>
 
         {/* Mobile Toggle */}
@@ -108,10 +99,6 @@ export default function Header() {
                 </NavLink>
               );
             })}
-            <NavLink to="/admin/login" className="mobile-nav-link" style={{ color: '#0058e4', fontWeight: 'bold' }}>
-              <Lock size={20} />
-              <span>Portal Admin Desa</span>
-            </NavLink>
           </nav>
         </div>
       )}
