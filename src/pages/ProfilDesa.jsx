@@ -144,7 +144,15 @@ export default function ProfilDesa() {
           <div className="aparatur-grid">
             {villageInfo.aparatur.map((staff, idx) => (
               <div key={idx} className="aparatur-card card">
-                <img src={staff.avatar} alt={staff.name} className="staff-avatar" />
+                <img
+                  src={staff.avatar}
+                  alt={staff.name}
+                  className="staff-avatar"
+                  loading="lazy"
+                  decoding="async"
+                  width="90"
+                  height="90"
+                />
                 <div className="staff-info">
                   <h4>{staff.name}</h4>
                   <span className="staff-role">{staff.role}</span>

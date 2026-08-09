@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, MapPin, Hospital, GraduationCap, Landmark, Stethoscope, Dumbbell } from 'lucide-react';
+import { Building2, MapPin } from 'lucide-react';
 import { publicFacilities } from '../data/listingData';
 import './Pages.css';
 
@@ -23,7 +23,13 @@ export default function Listing() {
         <div className="potensi-grid mb-5">
           {publicFacilities.map((item) => (
             <div key={item.id} className="card item-card">
-              <img src={item.image} alt={item.name} className="item-img" />
+              <img
+                src={item.image}
+                alt={item.name}
+                className="item-img"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="item-body">
                 <span className="badge badge-success mb-2">{item.category}</span>
                 <h3 className="item-title">{item.name}</h3>

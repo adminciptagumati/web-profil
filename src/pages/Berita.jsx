@@ -40,7 +40,13 @@ export default function Berita() {
             <div className="news-vertical-list">
               {filteredNews.map((news) => (
                 <div key={news.id} className="card news-horizontal-card">
-                  <img src={news.image} alt={news.title} className="news-h-img" />
+                  <img
+                    src={news.image}
+                    alt={news.title}
+                    className="news-h-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="news-h-body">
                     <span className="badge badge-primary mb-2">{news.category}</span>
                     <h3 className="news-h-title">{news.title}</h3>

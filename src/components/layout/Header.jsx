@@ -38,9 +38,17 @@ export default function Header() {
   return (
     <header className={`app-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        {/* Brand / Logo */}
+        {/* Brand / Logo with eager loading for fast LCP */}
         <NavLink to="/" className="brand-logo">
-          <img src={villageInfo.logo} alt="Logo Desa Ciptagumati" className="logo-img" />
+          <img
+            src={villageInfo.logo}
+            alt="Logo Desa Ciptagumati"
+            className="logo-img"
+            loading="eager"
+            decoding="async"
+            width="46"
+            height="46"
+          />
           <div className="brand-text">
             <span className="brand-name">{villageInfo.name}</span>
             <span className="brand-sub">{villageInfo.regency}</span>

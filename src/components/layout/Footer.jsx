@@ -11,7 +11,15 @@ export default function Footer() {
         {/* Col 1: Logo & About */}
         <div className="footer-col brand-col">
           <div className="footer-brand">
-            <img src={villageInfo.logo} alt="Logo Desa Ciptagumati" className="footer-logo" />
+            <img
+              src={villageInfo.logo}
+              alt="Logo Desa Ciptagumati"
+              className="footer-logo"
+              loading="lazy"
+              decoding="async"
+              width="50"
+              height="50"
+            />
             <div>
               <h3>{villageInfo.name}</h3>
               <p>{villageInfo.regency}</p>

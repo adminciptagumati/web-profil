@@ -27,6 +27,8 @@ export default function Home() {
                 src={villageInfo.currentKades.avatar}
                 alt={`Kepala Desa ${villageInfo.currentKades.name}`}
                 className="welcome-img"
+                loading="lazy"
+                decoding="async"
               />
               <div className="experience-badge">
                 <Award size={32} />
@@ -68,7 +70,7 @@ export default function Home() {
             {villageInfo.potensi.map((item) => (
               <div key={item.id} className="potensi-card card">
                 <div className="potensi-img-wrapper">
-                  <img src={item.image} alt={item.title} />
+                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                   <span className="location-tag"><MapPin size={12} /> {item.location}</span>
                 </div>
                 <div className="potensi-body">
@@ -101,7 +103,7 @@ export default function Home() {
             {newsList.slice(0, 3).map((news) => (
               <div key={news.id} className="news-card card">
                 <div className="news-img-box">
-                  <img src={news.image} alt={news.title} />
+                  <img src={news.image} alt={news.title} loading="lazy" decoding="async" />
                   <span className="news-category">{news.category}</span>
                 </div>
                 <div className="news-card-body">
