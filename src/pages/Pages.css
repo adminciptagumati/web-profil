@@ -93,6 +93,7 @@
   position: absolute;
   bottom: 1.5rem;
   left: 1.5rem;
+  right: 1.5rem;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   padding: 1rem 1.25rem;
@@ -144,51 +145,6 @@
   font-style: italic;
   color: var(--text-dark);
   font-weight: 500;
-}
-
-/* Timeline */
-.timeline-box {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  border-left: 3px solid var(--primary-100);
-  padding-left: 1.5rem;
-  margin-left: 0.5rem;
-}
-
-.timeline-item {
-  position: relative;
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -1.95rem;
-  top: 0.3rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: var(--primary-700);
-  border: 3px solid #fff;
-}
-
-.timeline-year {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--primary-700);
-
-}
-
-.timeline-desc strong {
-  display: block;
-  font-size: 1.1rem;
-  color: var(--primary-900);
-  margin-bottom: 0.25rem;
-}
-
-.timeline-desc p {
-  color: var(--text-muted);
-  font-size: 0.925rem;
 }
 
 /* Visi Misi Grid */
@@ -409,15 +365,6 @@
 }
 
 /* Progress & Data Bars */
-.data-box h3 {
-  font-size: 1.1rem;
-  color: var(--primary-900);
-  margin-bottom: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
 .progress-list {
   display: flex;
   flex-direction: column;
@@ -446,7 +393,7 @@
 
 .job-tags {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
 }
 
@@ -466,163 +413,6 @@
 
 .job-count {
   font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-/* APBD Table / List */
-.apbd-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.apbd-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.85rem 1rem;
-  background-color: var(--bg-main);
-  border-radius: var(--radius-md);
-  font-size: 0.925rem;
-}
-
-.sub-heading {
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
-}
-
-.text-success { color: #137333; }
-.text-primary { color: var(--primary-700); }
-
-/* Listing Tabs */
-.tab-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 1rem;
-  background-color: #fff;
-  border: 2px solid var(--primary-100);
-  color: var(--text-muted);
-  transition: var(--transition);
-}
-
-.tab-btn.active {
-  background-color: var(--primary-700);
-  color: #fff;
-  border-color: var(--primary-700);
-  box-shadow: 0 4px 12px rgba(0, 88, 228, 0.25);
-}
-
-.item-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.item-img {
-  height: 200px;
-  object-fit: cover;
-  width: 100%;
-}
-
-.item-body {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.item-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--primary-900);
-  margin-bottom: 0.5rem;
-}
-
-.item-desc {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 1.25rem;
-  flex: 1;
-}
-
-.item-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.825rem;
-  color: var(--text-dark);
-  border-top: 1px solid #eee;
-  padding-top: 0.85rem;
-}
-
-/* IDM Page */
-.idm-hero-card {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 2.5rem;
-  background: linear-gradient(135deg, #ffffff, var(--primary-100));
-}
-
-.idm-hero-info h2 {
-  font-size: 2rem;
-  color: var(--primary-900);
-  margin-bottom: 0.5rem;
-}
-
-.dimensi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.dimensi-card {
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.dimensi-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1.25rem;
-}
-
-.dimensi-header h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--primary-900);
-  max-width: 160px;
-}
-
-.score-box {
-  margin-bottom: 1rem;
-}
-
-.score-num {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--primary-700);
-  line-height: 1;
-  display: block;
-}
-
-.score-label {
-  font-size: 0.775rem;
-  color: var(--text-muted);
-}
-
-.dimensi-desc {
-  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
@@ -750,75 +540,6 @@
   color: var(--text-muted);
 }
 
-/* Product Card */
-.product-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.product-img-box {
-  position: relative;
-  height: 210px;
-}
-
-.product-img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.product-category {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  background: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  backdrop-filter: blur(4px);
-}
-
-.product-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.product-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--primary-900);
-}
-
-.product-seller {
-  font-size: 0.825rem;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
-}
-
-.product-price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-}
-
-.product-price {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #137333;
-}
-
-.product-rating {
-  font-size: 0.85rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
 /* PPID Page */
 .ppid-info-box {
   display: flex;
@@ -885,8 +606,48 @@
   font-size: 0.825rem;
 }
 
-@media (max-width: 900px) {
-  .grid-2-col-sidebar, .visi-misi-grid, .dimensi-grid, .aparatur-grid {
+/* Comprehensive Responsive Media Queries */
+@media (max-width: 1024px) {
+  .grid-2-col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .grid-2-col-sidebar {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .aparatur-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .visi-misi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 3rem 0;
+  }
+  .page-header-banner {
+    padding: 2.5rem 1rem;
+    margin-bottom: 2rem;
+  }
+  .page-header-banner h1 {
+    font-size: 1.85rem;
+  }
+  .page-header-banner p {
+    font-size: 0.95rem;
+  }
+  .welcome-img {
+    height: 300px;
+  }
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+  .potensi-grid {
     grid-template-columns: 1fr;
   }
   .news-horizontal-card {
@@ -895,5 +656,30 @@
   .news-h-img {
     width: 100%;
     height: 180px;
+  }
+  .header-between {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .job-tags {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .aparatur-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .btn {
+    width: 100%;
+  }
+  .doc-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 }
