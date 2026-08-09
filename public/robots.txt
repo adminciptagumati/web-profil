@@ -1,0 +1,7 @@
+# Robots.txt for Desa Ciptagumati (Kec. Cikalongwetan, Kab. Bandung Barat)
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin/login
+
+Sitemap: https://web-profil-ciptagumati.vercel.app/sitemap.xml
