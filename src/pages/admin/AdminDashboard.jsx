@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Newspaper, Building2, FileText, Settings,
   LogOut, Plus, Edit, Trash2, Save, Upload, Eye, ShieldCheck, CheckCircle2,
-  Bell, Search, Globe, ChevronRight, Layers, HeartPulse, UserCheck, Activity
+  Bell, Search, Globe, ChevronRight, Layers, HeartPulse, UserCheck, Activity, Image as ImageIcon
 } from 'lucide-react';
 import { villageInfo } from '../../data/villageData';
 import { getStoredNews, saveStoredNews, announcementList } from '../../data/newsData';
@@ -50,6 +50,23 @@ export default function AdminDashboard() {
   const handleLogout = () => {
     sessionStorage.removeItem('adminSession');
     navigate('/admin/login');
+  };
+
+  // File Upload Handler (Converts file to Base64 Data URL)
+  const handleImageFileUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Ukuran file foto maksimal 5MB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setNewImage(reader.result);
+        showToast('Foto berhasil diunggah & siap dipublikasikan!');
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSaveStats = (e) => {
@@ -284,7 +301,7 @@ export default function AdminDashboard() {
             <div className="tab-pane">
               <div className="pane-header">
                 <h2>Kelola Profil & Visi Misi Desa</h2>
-                <p>Edit teks sambutan Kepala Desa, Visi & Misi, serta susunan 8 Aparatur Desa</p>
+                <p>Edit teks sambutan Kepala Desa, Visi & Misi, serta foto resmi Aparatur Desa</p>
               </div>
 
               <div className="card" style={{ padding: '2rem' }}>
@@ -406,7 +423,7 @@ export default function AdminDashboard() {
               <div className="pane-header header-between">
                 <div>
                   <h2>CMS Berita & Pengumuman Desa</h2>
-                  <p>Tambah, edit, dan kelola artikel publikasi Desa Ciptagumati ({articles.length} Berita Terbit)</p>
+                  <p>Tambah, edit, upload foto, dan kelola artikel publikasi Desa Ciptagumati ({articles.length} Berita Terbit)</p>
                 </div>
                 <button className="btn btn-primary" onClick={() => setIsArticleModalOpen(true)}>
                   <Plus size={16} /> Tambah Artikel Berita
@@ -416,7 +433,7 @@ export default function AdminDashboard() {
               {/* Article Modal Form */}
               {isArticleModalOpen && (
                 <div className="admin-modal-overlay">
-                  <div className="admin-modal card" style={{ maxWidth: '650px' }}>
+                  <div className="admin-modal card" style={{ maxWidth: '680px', width: '90%' }}>
                     <h3 style={{ fontSize: '1.25rem', color: 'var(--primary-900)' }}>Tambah Artikel Berita Baru</h3>
                     <form onSubmit={handleAddArticle} className="mt-3">
                       <div className="form-group mb-3">
@@ -431,32 +448,58 @@ export default function AdminDashboard() {
                         />
                       </div>
 
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="mb-3">
-                        <div className="form-group">
-                          <label>Kategori Berita:</label>
-                          <select
-                            className="form-control"
-                            value={newCategory}
-                            onChange={(e) => setNewCategory(e.target.value)}
-                          >
-                            <option value="Kesehatan & Pelayanan">Kesehatan & Pelayanan</option>
-                            <option value="Pemerintahan & Pembangunan">Pemerintahan & Pembangunan</option>
-                            <option value="Sejarah & Budaya">Sejarah & Budaya</option>
-                            <option value="Teknologi & Digital">Teknologi & Digital</option>
-                            <option value="Kegiatan Warga">Kegiatan Warga</option>
-                          </select>
-                        </div>
+                      <div className="form-group mb-3">
+                        <label>Kategori Berita:</label>
+                        <select
+                          className="form-control"
+                          value={newCategory}
+                          onChange={(e) => setNewCategory(e.target.value)}
+                        >
+                          <option value="Kesehatan & Pelayanan">Kesehatan & Pelayanan</option>
+                          <option value="Pemerintahan & Pembangunan">Pemerintahan & Pembangunan</option>
+                          <option value="Sejarah & Budaya">Sejarah & Budaya</option>
+                          <option value="Teknologi & Digital">Teknologi & Digital</option>
+                          <option value="Kegiatan Warga">Kegiatan Warga</option>
+                        </select>
+                      </div>
 
-                        <div className="form-group">
-                          <label>URL Gambar Utama (Cover Image):</label>
+                      {/* Photo Upload Section */}
+                      <div className="form-group mb-3" style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
+                        <label style={{ fontWeight: 'bold', color: 'var(--primary-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <ImageIcon size={18} color="#0058e4" /> Upload Foto Cover Berita (Langsung Dari Komputer / HP):
+                        </label>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="form-control mt-2"
+                          onChange={handleImageFileUpload}
+                        />
+                        <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block', marginTop: '0.35rem' }}>
+                          Format disarankan: JPG, PNG, WEBP. Maksimal 5MB.
+                        </span>
+
+                        <div className="mt-3">
+                          <label style={{ fontSize: '0.85rem', color: '#475569' }}>Atau Masukkan URL Gambar (Opsional):</label>
                           <input
                             type="url"
-                            className="form-control"
+                            className="form-control mt-1"
                             placeholder="https://..."
                             value={newImage}
                             onChange={(e) => setNewImage(e.target.value)}
                           />
                         </div>
+
+                        {/* Image Preview Box */}
+                        {newImage && (
+                          <div className="mt-3" style={{ textAlign: 'center' }}>
+                            <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--primary-900)', display: 'block', marginBottom: '0.35rem' }}>Pratinjau Foto Cover Berita:</span>
+                            <img
+                              src={newImage}
+                              alt="Pratinjau"
+                              style={{ width: '100%', maxHeight: '180px', objectFit: 'cover', borderRadius: '8px', border: '2px solid #e2e8f0' }}
+                            />
+                          </div>
+                        )}
                       </div>
 
                       <div className="form-group mb-3">
@@ -499,21 +542,29 @@ export default function AdminDashboard() {
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--primary-900)', color: '#fff' }}>
+                      <th style={{ padding: '0.75rem 1rem' }}>Foto</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Judul Berita</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Kategori</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Tanggal</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Penulis</th>
-                      <th style={{ padding: '0.75rem 1rem', textAlignment: 'center' }}>Aksi</th>
+                      <th style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>Aksi</th>
                     </tr>
                   </thead>
                   <tbody>
                     {articles.map((art) => (
                       <tr key={art.id} style={{ borderBottom: '1px solid #eee' }}>
+                        <td style={{ padding: '0.75rem 1rem' }}>
+                          <img
+                            src={art.image}
+                            alt={art.title}
+                            style={{ width: '45px', height: '45px', objectFit: 'cover', borderRadius: '6px' }}
+                          />
+                        </td>
                         <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold' }}>{art.title}</td>
                         <td style={{ padding: '0.75rem 1rem' }}><span className="badge badge-primary">{art.category}</span></td>
                         <td style={{ padding: '0.75rem 1rem' }}>{art.date}</td>
                         <td style={{ padding: '0.75rem 1rem' }}>{art.author}</td>
-                        <td style={{ padding: '0.75rem 1rem' }}>
+                        <td style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
                           <button className="btn-icon text-danger" onClick={() => handleDeleteArticle(art.id)} title="Hapus Berita">
                             <Trash2 size={16} />
                           </button>
@@ -534,10 +585,11 @@ export default function AdminDashboard() {
                 <p>Mengatur daftar RSUD Cikalongwetan, Kantor Desa, Puskesmas, Posyandu, & Sekolah</p>
               </div>
 
-              <div className="card" style={{ padding: '1.5rem' }}>
+              <div className="card" style={{ padding: '1.5rem', overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'var(--primary-900)', color: '#fff' }}>
+                      <th style={{ padding: '0.75rem 1rem' }}>Foto</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Nama Fasilitas</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Kategori</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Alamat Lokasi</th>
@@ -547,6 +599,13 @@ export default function AdminDashboard() {
                   <tbody>
                     {facilities.map((fac) => (
                       <tr key={fac.id} style={{ borderBottom: '1px solid #eee' }}>
+                        <td style={{ padding: '0.75rem 1rem' }}>
+                          <img
+                            src={fac.image}
+                            alt={fac.name}
+                            style={{ width: '45px', height: '45px', objectFit: 'cover', borderRadius: '6px' }}
+                          />
+                        </td>
                         <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold' }}>{fac.name}</td>
                         <td style={{ padding: '0.75rem 1rem' }}><span className="badge badge-success">{fac.category}</span></td>
                         <td style={{ padding: '0.75rem 1rem' }}>{fac.address}</td>
@@ -584,8 +643,8 @@ export default function AdminDashboard() {
                     </select>
                   </div>
                   <div className="form-group mb-4">
-                    <label>Pilih File Dokumen (PDF):</label>
-                    <input type="file" accept=".pdf" className="form-control" required />
+                    <label>Pilih File Dokumen (PDF / Foto Document):</label>
+                    <input type="file" accept=".pdf,image/*" className="form-control" required />
                   </div>
 
                   <button type="submit" className="btn btn-primary">
