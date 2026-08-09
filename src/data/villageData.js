@@ -10,7 +10,7 @@ export const villageInfo = {
   regency: "Kabupaten Bandung Barat",
   province: "Jawa Barat",
   postalCode: "40756",
-  status: "Desa Mandiri",
+  status: "Pemerintah Desa",
   anniversary: "05 Oktober (Sejak 1982)",
   established: "05 Oktober 1982 (Pemekaran Desa Cikalong)",
   logo: logoDesa,
@@ -23,7 +23,7 @@ export const villageInfo = {
     {
       url: visiImg,
       title: "VISI & MISI DESA CIPTAGUMATI",
-      subtitle: "Terwujudnya Desa Ciptagumati yang Mandiri, Sejahtera, Transparan, dan Berdaya Saing"
+      subtitle: "Terwujudnya Desa Ciptagumati yang Sejahtera, Transparan, dan Berdaya Saing"
     },
     {
       url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1200",
@@ -31,7 +31,7 @@ export const villageInfo = {
       subtitle: "Didukung fasilitas kesehatan strategis RSUD Cikalongwetan dan potensi agrobisnis unggulan"
     }
   ],
-  description: "Desa Ciptagumati (Kode Desa: 3217042001) merupakan desa hasil pemekaran dari Desa Cikalong yang disahkan pada tanggal 05 Oktober 1982 berdasarkan Surat Instruksi Gubernur Jawa Barat. Berkedudukan di Gedung Bekas Gudang Senjata Belanda di Kampung Gudang RW 04, Desa Ciptagumati kini memiliki 4 Dusun, 11 RW, dan 52 RT, serta terus berkembang menjadi salah satu Desa Mandiri unggulan di Kabupaten Bandung Barat.",
+  description: "Desa Ciptagumati (Kode Desa: 3217042001) merupakan desa hasil pemekaran dari Desa Cikalong yang disahkan pada tanggal 05 Oktober 1982 berdasarkan Surat Instruksi Gubernur Jawa Barat. Berkedudukan di Gedung Bekas Gudang Senjata Belanda di Kampung Gudang RW 04, Desa Ciptagumati kini memiliki 4 Dusun, 11 RW, dan 52 RT, serta terus berkembang menjadi salah satu desa unggulan di Kabupaten Bandung Barat.",
   meaningOfName: {
     title: "Arti & Asal Usul Nama CIPTAGUMATI",
     description: "Nama CIPTAGUMATI berasal dari kombinasi gabungan huruf awal 6 wilayah Kampung/RW awal pembentuk desa saat pertama kali dimekarkan pada tahun 1982:",
@@ -45,7 +45,7 @@ export const villageInfo = {
     ],
     etymology: "Secara kebahasaan, kata CIPTA berarti 'Menciptakan/Membentuk', sedangkan GUMATI berarti 'Kebanggaan/Kehormatan'. Dikonversikan secara utuh, nama CIPTAGUMATI bermakna 'Menciptakan Suatu Kebanggaan dan Kehormatan' yang diharapkan dapat menjadi modal awal pendorong semangat pembangunan desa bagi seluruh masyarakat."
   },
-  vision: "Terwujudnya Desa Ciptagumati yang Mandiri, Sejahtera, Berdaya Saing, dan Transparan Berbasis Pelayanan Digital di Kabupaten Bandung Barat.",
+  vision: "Terwujudnya Desa Ciptagumati yang Sejahtera, Berdaya Saing, dan Transparan Berbasis Pelayanan Digital di Kabupaten Bandung Barat.",
   missions: [
     "Meningkatkan kualitas tata kelola pemerintahan desa yang bersih, transparan, dan berakuntabilitas tinggi.",
     "Mengembangkan potensi pertanian, agrobisnis, dan perkebunan di wilayah Kecamatan Cikalongwetan.",

@@ -16,7 +16,7 @@ export const defaultNewsList = [
     date: "05 Oktober 2025",
     author: "Tim Humas Desa",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=600",
-    excerpt: "Desa Ciptagumati merayakan perjalanan sejarah sejak resmi dimekarkan dari Desa Cikalong pada tahun 1982 dan terus mengokohkan status sebagai Desa Mandiri...",
+    excerpt: "Desa Ciptagumati merayakan perjalanan sejarah sejak resmi dimekarkan dari Desa Cikalong pada tahun 1982 dan terus mengokohkan pelayanan pembangunan bagi masyarakat...",
     content: "Nama CIPTAGUMATI yang berawal dari 6 Kampung/RW (Cigintung, Pasar, Tagog, Gudang, Mandorbas, Warungjati) menjadi simbol kebanggaan dan kehormatan bersama."
   },
   {

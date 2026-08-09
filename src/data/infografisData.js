@@ -59,7 +59,7 @@ export const apbdData = {
 };
 
 export const idmData = {
-  status: "Desa Mandiri",
+  status: "Desa Ciptagumati",
   year: 2026,
   skorTotal: 0.885,
   dimensi: [
