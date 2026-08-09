@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Briefcase, GraduationCap, Home, Layers, MapPin } from 'lucide-react';
+import { Users, GraduationCap, Home, Layers, MapPin } from 'lucide-react';
 import { demographyData } from '../data/infografisData';
 import { villageInfo } from '../data/villageData';
 import './Pages.css';
@@ -65,7 +65,7 @@ export default function Infografis() {
         </section>
 
         {/* Kependudukan & Partisipasi Sekolah */}
-        <section className="card mb-5" style={{ padding: '2.5rem' }}>
+        <section className="card profil-card-section mb-5">
           <div className="flex-align gap-3 mb-4">
             <span className="badge badge-primary"><GraduationCap size={16} /> Pendidikan</span>
             <h2 className="section-title">Angka Partisipasi Murni (APM) Bersekolah (Kuesioner 2026)</h2>
@@ -74,9 +74,9 @@ export default function Infografis() {
           <div className="progress-list mb-5">
             {demographyData.educationStats.map((item, idx) => (
               <div key={idx} className="progress-item" style={{ background: '#f9fafb', padding: '1rem', borderRadius: '12px', border: '1px solid #e5e7eb' }}>
-                <div className="progress-label" style={{ marginBottom: '0.5rem' }}>
+                <div className="progress-label" style={{ marginBottom: '0.5rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                   <span style={{ fontWeight: 'bold', color: 'var(--primary-900)' }}>{item.level}</span>
-                  <strong style={{ color: 'var(--primary-700)' }}>{item.enrolled} Anak Bersekolah dari {item.totalAgeGroup} Anak ({item.apm}%)</strong>
+                  <strong style={{ color: 'var(--primary-700)' }}>{item.enrolled} Bersekolah dari {item.totalAgeGroup} Anak ({item.apm}%)</strong>
                 </div>
                 <div className="bar-outer" style={{ height: '10px' }}>
                   <div className="bar-inner" style={{ width: `${item.apm}%`, background: 'linear-gradient(90deg, #1d72fe, #0043b5)' }}></div>
@@ -93,9 +93,9 @@ export default function Infografis() {
 
           <div className="job-tags mb-4">
             {demographyData.ageGroup.map((item, idx) => (
-              <div key={idx} className="job-card" style={{ background: '#ffffff', border: '1px solid #e5e7eb' }}>
-                <span className="job-name">Usia {item.range}</span>
-                <span className="job-count" style={{ fontSize: '0.95rem', fontWeight: 'bold', color: 'var(--primary-900)' }}>
+              <div key={idx} className="job-card" style={{ background: '#ffffff', border: '1px solid #e5e7eb', padding: '0.85rem 1rem' }}>
+                <span className="job-name" style={{ fontSize: '0.9rem', color: '#475569' }}>Usia {item.range}</span>
+                <span className="job-count" style={{ fontSize: '1.05rem', fontWeight: '800', color: 'var(--primary-900)', display: 'block', marginTop: '0.2rem' }}>
                   {item.count.toLocaleString('id-ID')} Jiwa ({item.percentage}%)
                 </span>
               </div>
