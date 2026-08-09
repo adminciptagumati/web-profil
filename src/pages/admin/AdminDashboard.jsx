@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Newspaper, Building2, FileText, Settings,
@@ -6,7 +6,7 @@ import {
   Bell, Search, Globe, ChevronRight, Layers, HeartPulse, UserCheck, Activity
 } from 'lucide-react';
 import { villageInfo } from '../../data/villageData';
-import { newsList, announcementList } from '../../data/newsData';
+import { getStoredNews, saveStoredNews, announcementList } from '../../data/newsData';
 import { demographyData } from '../../data/infografisData';
 import { publicFacilities } from '../../data/listingData';
 import { ppidCategories } from '../../data/ppidData';
@@ -25,16 +25,18 @@ export default function AdminDashboard() {
 
   // Editable Form States (Interactive Demo)
   const [statsData, setStatsData] = useState(villageInfo.stats);
-  const [articles, setArticles] = useState(newsList);
+  const [articles, setArticles] = useState(getStoredNews());
   const [announcements, setAnnouncements] = useState(announcementList);
   const [facilities, setFacilities] = useState(publicFacilities);
   const [ppidDocs, setPpidDocs] = useState(ppidCategories);
   const [contactData, setContactData] = useState(villageInfo.contact);
 
-  // New Article Form
+  // New Article Form State
   const [newTitle, setNewTitle] = useState('');
-  const [newCategory, setNewCategory] = useState('Kesehatan');
+  const [newCategory, setNewCategory] = useState('Kesehatan & Pelayanan');
   const [newExcerpt, setNewExcerpt] = useState('');
+  const [newContent, setNewContent] = useState('');
+  const [newImage, setNewImage] = useState('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=600');
   const [isArticleModalOpen, setIsArticleModalOpen] = useState(false);
 
   // Success Notification Toast State
@@ -64,20 +66,25 @@ export default function AdminDashboard() {
       category: newCategory,
       date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
       author: adminSession.name,
-      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=600',
-      excerpt: newExcerpt || 'Ringkasan berita desa ciptagumati...',
-      content: 'Isi lengkap artikel berita desa...'
+      image: newImage || 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=600',
+      excerpt: newExcerpt || 'Ringkasan berita resmi Desa Ciptagumati...',
+      content: newContent || 'Isi berita lengkap yang diterbitkan oleh Pemerintah Desa Ciptagumati.'
     };
-    setArticles([newArt, ...articles]);
+    const updated = [newArt, ...articles];
+    setArticles(updated);
+    saveStoredNews(updated);
     setNewTitle('');
     setNewExcerpt('');
+    setNewContent('');
     setIsArticleModalOpen(false);
-    showToast('Artikel berita baru berhasil dipublikasikan!');
+    showToast('Artikel berita baru berhasil dipublikasikan & langsung tampil di website publik!');
   };
 
   const handleDeleteArticle = (id) => {
-    setArticles(articles.filter(a => a.id !== id));
-    showToast('Artikel berhasil dihapus!');
+    const updated = articles.filter(a => a.id !== id);
+    setArticles(updated);
+    saveStoredNews(updated);
+    showToast('Artikel berhasil dihapus dari sistem!');
   };
 
   return (
@@ -218,12 +225,12 @@ export default function AdminDashboard() {
 
                 <div className="stat-card card">
                   <div className="stat-icon-wrapper" style={{ backgroundColor: '#8b5cf615', color: '#8b5cf6' }}>
-                    <Activity size={28} />
+                    <Newspaper size={28} />
                   </div>
                   <div className="stat-info">
-                    <h3 className="stat-value">1,420 Kunjungan</h3>
-                    <p className="stat-label">Pengunjung Web (Bulan Ini)</p>
-                    <span className="stat-sub">Vercel Traffic Analytics</span>
+                    <h3 className="stat-value">{articles.length} Berita</h3>
+                    <p className="stat-label">Artikel Terbit</p>
+                    <span className="stat-sub">Dikelola via CMS Berita</span>
                   </div>
                 </div>
               </div>
@@ -234,7 +241,7 @@ export default function AdminDashboard() {
                   <h3>Tombol Aksi Cepat (Quick Actions)</h3>
                   <p className="text-muted mb-4">Pilih tindakan cepat yang ingin dilakukan operator desa</p>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <button className="btn btn-primary" onClick={() => setActiveTab('berita')}>
+                    <button className="btn btn-primary" onClick={() => { setActiveTab('berita'); setIsArticleModalOpen(true); }}>
                       <Plus size={16} /> Buat Berita Baru
                     </button>
                     <button className="btn btn-outline" onClick={() => setActiveTab('kependudukan')}>
@@ -255,15 +262,15 @@ export default function AdminDashboard() {
                     <div className="act-item">
                       <CheckCircle2 size={16} color="#137333" />
                       <div>
-                        <strong>Tria Yulianti, SE (Kasi Pem)</strong>
-                        <span>Memperbarui data 38 Disabilitas Jiwa & 3.154 KK</span>
+                        <strong>{adminSession.name}</strong>
+                        <span>Memperbarui CMS Berita ({articles.length} Artikel Aktif)</span>
                       </div>
                     </div>
                     <div className="act-item">
                       <CheckCircle2 size={16} color="#137333" />
                       <div>
-                        <strong>Dadan Sundayana (Sekdes)</strong>
-                        <span>Mengupload Dokumen RPJMDes (BAB II Profil)</span>
+                        <strong>Tria Yulianti, SE (Kasi Pem)</strong>
+                        <span>Memperbarui data 38 Disabilitas Jiwa & 3.154 KK</span>
                       </div>
                     </div>
                   </div>
@@ -399,51 +406,78 @@ export default function AdminDashboard() {
               <div className="pane-header header-between">
                 <div>
                   <h2>CMS Berita & Pengumuman Desa</h2>
-                  <p>Tambah, edit, dan kelola artikel publikasi Desa Ciptagumati</p>
+                  <p>Tambah, edit, dan kelola artikel publikasi Desa Ciptagumati ({articles.length} Berita Terbit)</p>
                 </div>
                 <button className="btn btn-primary" onClick={() => setIsArticleModalOpen(true)}>
                   <Plus size={16} /> Tambah Artikel Berita
                 </button>
               </div>
 
-              {/* Article Modal */}
+              {/* Article Modal Form */}
               {isArticleModalOpen && (
                 <div className="admin-modal-overlay">
-                  <div className="admin-modal card">
-                    <h3>Tambah Artikel Berita Baru</h3>
+                  <div className="admin-modal card" style={{ maxWidth: '650px' }}>
+                    <h3 style={{ fontSize: '1.25rem', color: 'var(--primary-900)' }}>Tambah Artikel Berita Baru</h3>
                     <form onSubmit={handleAddArticle} className="mt-3">
                       <div className="form-group mb-3">
                         <label>Judul Berita:</label>
                         <input
                           type="text"
                           className="form-control"
-                          placeholder="Masukkan judul berita..."
+                          placeholder="Masukkan judul berita resmi..."
                           value={newTitle}
                           onChange={(e) => setNewTitle(e.target.value)}
                           required
                         />
                       </div>
-                      <div className="form-group mb-3">
-                        <label>Kategori Berita:</label>
-                        <select
-                          className="form-control"
-                          value={newCategory}
-                          onChange={(e) => setNewCategory(e.target.value)}
-                        >
-                          <option value="Kesehatan">Kesehatan</option>
-                          <option value="Pemerintahan">Pemerintahan</option>
-                          <option value="Infrastruktur">Infrastruktur</option>
-                          <option value="Sejarah">Sejarah</option>
-                        </select>
+
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="mb-3">
+                        <div className="form-group">
+                          <label>Kategori Berita:</label>
+                          <select
+                            className="form-control"
+                            value={newCategory}
+                            onChange={(e) => setNewCategory(e.target.value)}
+                          >
+                            <option value="Kesehatan & Pelayanan">Kesehatan & Pelayanan</option>
+                            <option value="Pemerintahan & Pembangunan">Pemerintahan & Pembangunan</option>
+                            <option value="Sejarah & Budaya">Sejarah & Budaya</option>
+                            <option value="Teknologi & Digital">Teknologi & Digital</option>
+                            <option value="Kegiatan Warga">Kegiatan Warga</option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>URL Gambar Utama (Cover Image):</label>
+                          <input
+                            type="url"
+                            className="form-control"
+                            placeholder="https://..."
+                            value={newImage}
+                            onChange={(e) => setNewImage(e.target.value)}
+                          />
+                        </div>
                       </div>
+
                       <div className="form-group mb-3">
-                        <label>Ringkasan Excerpt:</label>
+                        <label>Ringkasan Singkat (Excerpt):</label>
                         <textarea
                           rows="2"
                           className="form-control"
-                          placeholder="Tulis ringkasan singkat..."
+                          placeholder="Tulis ringkasan 1-2 kalimat untuk kartu depan..."
                           value={newExcerpt}
                           onChange={(e) => setNewExcerpt(e.target.value)}
+                        ></textarea>
+                      </div>
+
+                      <div className="form-group mb-4">
+                        <label>Isi Berita Lengkap (Content):</label>
+                        <textarea
+                          rows="4"
+                          className="form-control"
+                          placeholder="Tuliskan isi berita selengkapnya di sini..."
+                          value={newContent}
+                          onChange={(e) => setNewContent(e.target.value)}
                         ></textarea>
                       </div>
 
@@ -452,7 +486,7 @@ export default function AdminDashboard() {
                           Batal
                         </button>
                         <button type="submit" className="btn btn-primary">
-                          Terbitkan Berita
+                          <Save size={16} /> Terbitkan Berita Sekarang
                         </button>
                       </div>
                     </form>
@@ -469,7 +503,7 @@ export default function AdminDashboard() {
                       <th style={{ padding: '0.75rem 1rem' }}>Kategori</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Tanggal</th>
                       <th style={{ padding: '0.75rem 1rem' }}>Penulis</th>
-                      <th style={{ padding: '0.75rem 1rem' }}>Aksi</th>
+                      <th style={{ padding: '0.75rem 1rem', textAlignment: 'center' }}>Aksi</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -480,7 +514,7 @@ export default function AdminDashboard() {
                         <td style={{ padding: '0.75rem 1rem' }}>{art.date}</td>
                         <td style={{ padding: '0.75rem 1rem' }}>{art.author}</td>
                         <td style={{ padding: '0.75rem 1rem' }}>
-                          <button className="btn-icon text-danger" onClick={() => handleDeleteArticle(art.id)} title="Hapus">
+                          <button className="btn-icon text-danger" onClick={() => handleDeleteArticle(art.id)} title="Hapus Berita">
                             <Trash2 size={16} />
                           </button>
                         </td>

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Search, Calendar, User, Bell } from 'lucide-react';
-import { newsList, announcementList } from '../data/newsData';
+import { getStoredNews, announcementList } from '../data/newsData';
 import './Pages.css';
 
 export default function Berita() {
   const [searchTerm, setSearchTerm] = useState('');
+  const newsList = getStoredNews();
 
   const filteredNews = newsList.filter(news =>
     news.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -16,7 +17,7 @@ export default function Berita() {
       <div className="page-header-banner">
         <div className="container">
           <h1>Berita & Pengumuman Desa</h1>
-          <p>Kabar terkini seputar kegiatan, pembangunan, dan pengumuman warga Desa Tamang</p>
+          <p>Kabar terkini seputar kegiatan, pembangunan, dan pengumuman warga Desa Ciptagumati</p>
         </div>
       </div>
 

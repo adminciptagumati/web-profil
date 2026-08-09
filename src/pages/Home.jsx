@@ -4,10 +4,12 @@ import { ArrowRight, MapPin, Calendar, Compass, Sparkles, Building, Award, Heart
 import HeroSlider from '../components/sections/HeroSlider';
 import StatsSection from '../components/sections/StatsSection';
 import { villageInfo } from '../data/villageData';
-import { newsList } from '../data/newsData';
+import { getStoredNews } from '../data/newsData';
 import './Pages.css';
 
 export default function Home() {
+  const newsList = getStoredNews();
+
   return (
     <div className="home-page">
       {/* 1. Hero Banner Carousel */}

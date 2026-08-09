@@ -1,4 +1,4 @@
-export const newsList = [
+export const defaultNewsList = [
   {
     id: 1,
     title: "Pemdes Ciptagumati Optimalkan Pelayanan Kesehatan Bersama RSUD Cikalongwetan",
@@ -47,3 +47,22 @@ export const announcementList = [
     important: false
   }
 ];
+
+// Helper Functions for Dynamic Data Sync
+export function getStoredNews() {
+  const saved = localStorage.getItem('ciptagumati_news');
+  if (saved) {
+    try {
+      return JSON.parse(saved);
+    } catch (e) {
+      return defaultNewsList;
+    }
+  }
+  return defaultNewsList;
+}
+
+export function saveStoredNews(list) {
+  localStorage.setItem('ciptagumati_news', JSON.stringify(list));
+}
+
+export const newsList = getStoredNews();
