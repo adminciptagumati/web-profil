@@ -101,15 +101,22 @@ export const villageInfo = {
     { no: 8, year: "2021", description: "Penjabat Kepala Desa", name: "Yusep Hidayat" },
     { no: 9, year: "2021 - 2027", description: "Pemilihan Kepala Desa VI", name: "Tedi Irawan, S.IP" }
   ],
+  /* Authentic 14 Staff Members from Official Village Table */
   aparatur: [
-    { name: "Tedi Irawan, S.IP", role: "Kepala Desa Ciptagumati", avatar: kadesImg },
-    { name: "Dadan Sundayana", role: "Sekretaris Desa", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300" },
-    { name: "Tria Yulianti, SE", role: "Kasi Pemerintahan", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" },
-    { name: "Sandi Rohaendi", role: "Kasi Kesejahteraan", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300" },
-    { name: "Rani Lestari, SE", role: "Kasi Pelayanan", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" },
-    { name: "Ma'sum Raksa Sumpena", role: "Kaur TU & Umum", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300" },
-    { name: "Lia Rohmaliawati", role: "Kaur Keuangan", avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=300" },
-    { name: "Gina Mustika", role: "Kaur Perencanaan", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300" }
+    { name: "Tedi Irawan, S.IP", role: "Kepala Desa Ciptagumati", education: "S1", avatar: kadesImg },
+    { name: "Dadan Sundayana", role: "Sekretaris Desa", birth: "Bandung, 21-01-1977", education: "SLTA", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300" },
+    { name: "Lia Rohmaliwati", role: "Kaur Keuangan", birth: "Bandung, 21-01-1977", education: "SLTA", avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=300" },
+    { name: "Ma'sum Raksa Sumpena", role: "Kaur Umum & TU", birth: "Bandung, 16-06-1966", education: "SLTA", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300" },
+    { name: "Gina Mustika", role: "Kaur Perencanaan", education: "SLTA", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300" },
+    { name: "Sandi Rohaendi", role: "Kaur Kesejahteraan", birth: "Bandung, 01-11-1984", education: "SLTA", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300" },
+    { name: "Rani Lestari, SE", role: "Kasi Pelayanan", birth: "Bandung, 23-05-1980", education: "S1", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" },
+    { name: "Tria Yulianti, SE", role: "Kasi Pemerintahan", birth: "Bandung, 02-02-1975", education: "S1", avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" },
+    { name: "Rahmat Jaenudin", role: "Kepala Dusun I", birth: "Bandung, 09-08-1990", education: "SLTA", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300" },
+    { name: "Ilham Muhammad Zaini", role: "Kepala Dusun II", education: "S1", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300" },
+    { name: "Cucu Sumardi", role: "Kepala Dusun III", birth: "Bandung, 06-06-1980", education: "SLTA", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300" },
+    { name: "Dadan Sudani", role: "Kepala Dusun IV", education: "SLTA", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300" },
+    { name: "Anwar Syarif", role: "Staf Kebersihan", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300" },
+    { name: "Iwan", role: "Staf Mobil Siaga", birth: "Bandung, 05-11-1983", education: "SLTA", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300" }
   ],
   contact: {
     address: "Jl. Raya Cikalongwetan, Kampung Gudang RW 04, Desa Ciptagumati, Kec. Cikalongwetan, Kab. Bandung Barat, Jawa Barat - 40756",
