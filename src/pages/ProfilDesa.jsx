@@ -104,23 +104,6 @@ export default function ProfilDesa() {
               </p>
             </div>
           </div>
-
-          <div className="timeline-box mt-4">
-            <div className="timeline-item">
-              <div className="timeline-year">1982</div>
-              <div className="timeline-desc">
-                <strong>Musyawarah Pemekaran & Pengesahan Resmi</strong>
-                <p>Berdasarkan Surat Instruksi Gubernur Jawa Barat, Desa Cikalong dimekarkan. Panitia 11 berhasil menetapkan nama CIPTAGUMATI yang disahkan pada 05 Oktober 1982 oleh Kepala Kewadanaan Pembantu Bupati.</p>
-              </div>
-            </div>
-            <div className="timeline-item">
-              <div className="timeline-year">Lokasi</div>
-              <div className="timeline-desc">
-                <strong>Kantor Desa Ciptagumati (Gedung Eks-Gudang Senjata Belanda)</strong>
-                <p>Kantor Kepala Desa Ciptagumati berkedudukan di bangunan bersejarah bekas Gudang Senjata Belanda di Kampung Gudang RW 04.</p>
-              </div>
-            </div>
-          </div>
         </section>
 
         {/* Visi & Misi */}
