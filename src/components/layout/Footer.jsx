@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ArrowRight, ShieldCheck, Heart } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ArrowRight, ShieldCheck, Heart, Lock } from 'lucide-react';
 import { villageInfo } from '../../data/villageData';
 import './Footer.css';
 
@@ -34,6 +34,7 @@ export default function Footer() {
             <li><NavLink to="/listing"><ArrowRight size={14} /> Fasilitas Desa</NavLink></li>
             <li><NavLink to="/berita"><ArrowRight size={14} /> Berita & Kabar Desa</NavLink></li>
             <li><NavLink to="/ppid"><ArrowRight size={14} /> Layanan PPID</NavLink></li>
+            <li><NavLink to="/admin/login" style={{ color: '#38bdf8', fontWeight: 'bold' }}><Lock size={14} /> Portal Admin Desa</NavLink></li>
           </ul>
         </div>
 
@@ -62,7 +63,11 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container bottom-flex">
           <p>© {new Date().getFullYear()} {villageInfo.name} - {villageInfo.regency}. Hak Cipta Dilindungi.</p>
-          <p className="credit">Dibuat dengan <Heart size={14} color="#e63946" fill="#e63946" /> untuk kemajuan warga Desa Ciptagumati.</p>
+          <p className="credit">
+            Dibuat dengan <Heart size={14} color="#e63946" fill="#e63946" /> untuk kemajuan warga Desa Ciptagumati.
+            <span> | </span>
+            <NavLink to="/admin/login" style={{ color: '#94a3b8', textDecoration: 'underline' }}>Login Perangkat Desa</NavLink>
+          </p>
         </div>
       </div>
     </footer>
