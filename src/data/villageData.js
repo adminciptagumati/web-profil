@@ -22,8 +22,8 @@ export const villageInfo = {
     },
     {
       url: visiImg,
-      title: "VISI & MISI DESA CIPTAGUMATI",
-      subtitle: "Terwujudnya Desa Ciptagumati yang Sejahtera, Transparan, dan Berdaya Saing"
+      title: "VISI & MISI DESA CIPTAGUMATI 2021-2027",
+      subtitle: "Terwujudnya Desa Ciptagumati yang TERTIB (Tertib, Efektif-Ekonomis, Religius, Transparansi, Inspiratif, Bertanggungjawab)"
     },
     {
       url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1200",
@@ -45,13 +45,15 @@ export const villageInfo = {
     ],
     etymology: "Secara kebahasaan, kata CIPTA berarti 'Menciptakan/Membentuk', sedangkan GUMATI berarti 'Kebanggaan/Kehormatan'. Dikonversikan secara utuh, nama CIPTAGUMATI bermakna 'Menciptakan Suatu Kebanggaan dan Kehormatan' yang diharapkan dapat menjadi modal awal pendorong semangat pembangunan desa bagi seluruh masyarakat."
   },
-  vision: "Terwujudnya Desa Ciptagumati yang Sejahtera, Berdaya Saing, dan Transparan Berbasis Pelayanan Digital di Kabupaten Bandung Barat.",
+  /* Visi & Misi Resmi Kepala Desa Tedi Irawan (2021-2027) */
+  vision: "TERTIB (Tertib, Efektif-Ekonomis, Religius, Transparansi, Inspiratif, dan Bertanggungjawab)",
   missions: [
-    "Meningkatkan kualitas tata kelola pemerintahan desa yang bersih, transparan, dan berakuntabilitas tinggi.",
-    "Mengembangkan potensi pertanian, agrobisnis, dan perkebunan di wilayah Kecamatan Cikalongwetan.",
-    "Mendorong pemberdayaan UMKM lokal dan mengoptimalkan sarana pasar serta belanja desa.",
-    "Meningkatkan sarana prasarana infrastruktur umum serta aksesibilitas fasilitas kesehatan seperti RSUD Cikalongwetan.",
-    "Memelihara keharmonisan sosial, perlindungan penyandang disabilitas, serta nilai-nilai kebanggaan sejarah Desa Ciptagumati."
+    "TERTIB: Penertiban semua jenis administrasi desa baik di bidang keuangan, kependudukan, dan aset desa.",
+    "EFEKTIF - EKONOMIS: Kesinambungan di segala bidang pemerintahan desa baik bidang pemerintahan, pembangunan kesehatan, pendidikan, pembinaan keamanan, bidang tanggap bencana, bidang olahraga dan pemberdayaan lembaga desa, serta pemulihan ekonomi masyarakat seperti pembentukan UMKM, peternakan, dan pertanian ketahanan pangan.",
+    "RELIGIUS: Peningkatan bidang keagamaan untuk sarana dan prasarana keagamaan, kegiatan keagamaan, serta menyejahterakan ustadz dan para guru ngaji melalui lembaga MUI Desa Ciptagumati.",
+    "TRANSPARANSI: Penginformasian segala bentuk kegiatan kepada masyarakat luas demi menjaga keterbukaan administrasi desa baik di bidang pemerintahan, pembangunan, pembinaan, dan pemberdayaan masyarakat melalui papan informasi, media sosial, dan elektronik.",
+    "INSPIRATIF: Menciptakan sesuatu hal yang baru demi terciptanya Program Inovasi Desa (PID) di semua bidang pemerintahan.",
+    "BERTANGGUNGJAWAB: Pertanggungjawaban semua jenis kegiatan yang ada di dalam APBDes desa supaya tercapainya perencanaan yang sesuai dengan pelaksanaan, penganggaran, penatausahaan, dan pelaporan."
   ],
   /* Authentic Data per User Specifications */
   stats: {
@@ -84,7 +86,7 @@ export const villageInfo = {
   ],
   currentKades: {
     name: "Tedi Irawan, S.IP",
-    period: "2021 - Sekarang",
+    period: "2021 - 2027",
     title: "Kepala Desa Ciptagumati",
     avatar: kadesImg
   },
@@ -97,7 +99,7 @@ export const villageInfo = {
     { no: 6, year: "2014", description: "Penjabat Kepala Desa", name: "Didi Suryadi, SE" },
     { no: 7, year: "2015", description: "Pemilihan Kepala Desa V", name: "Ade Suparman, B.Sc" },
     { no: 8, year: "2021", description: "Penjabat Kepala Desa", name: "Yusep Hidayat" },
-    { no: 9, year: "2021 - Sekarang", description: "Pemilihan Kepala Desa VI", name: "Tedi Irawan, S.IP" }
+    { no: 9, year: "2021 - 2027", description: "Pemilihan Kepala Desa VI", name: "Tedi Irawan, S.IP" }
   ],
   aparatur: [
     { name: "Tedi Irawan, S.IP", role: "Kepala Desa Ciptagumati", avatar: kadesImg },
